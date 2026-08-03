@@ -8,9 +8,15 @@ import Form from '@/app/components/form'
 function Home() {
 
   const [visible, setVisible] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   const handleVisible = () => {
     setVisible(!visible)
+  }
+
+  const handleSuccess = () => {
+    setRefreshKey(prev => prev + 1)
+    setVisible(false)
   }
 
   return (
@@ -23,10 +29,10 @@ function Home() {
         </div>
       </div>
       <div>
-        {visible && <Form/>}
+        {visible && <Form onSuccess={handleSuccess} onClose={() => setVisible(false)} />}
       </div>
       <div className='my-5'>
-        <Table/>
+        <Table refreshKey={refreshKey} />
       </div>
     </div>
   )

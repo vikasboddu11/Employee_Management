@@ -32,7 +32,7 @@ const formReducer = (state, action) => {
 }
 
 
-function AddUserForm({onSuccess}) {
+function AddUserForm({ onSuccess, onClose }) {
 
     const [formData, dispatch] = useReducer(formReducer, initialState)
     const [error, setError] = useState("")
@@ -69,6 +69,7 @@ function AddUserForm({onSuccess}) {
           }
           alert(data.message)
           onSuccess()
+          onClose?.()
           dispatch({type: "RESET_FORM"})
         } catch (error) {
           setError(error.message || "Something went wrong. Please try again.")

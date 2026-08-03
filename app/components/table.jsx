@@ -2,26 +2,26 @@ import React, { useEffect, useState } from 'react'
 import { BiEdit, BiTrashAlt, BiLoaderAlt  } from 'react-icons/bi'
 import UpdateUserForm from './updateuser'
 
-function Table() {
+function Table({ refreshKey }) {
 
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
     const [employers, setEmployers] = useState([])
     const [editId, setEditId] = useState(null)
 
-    const url = "http://localhost:3000/api/employees"
+    const url = "/api/employees"
   
     const fetchEmployers = async () => {
       setLoading(true)
       try {
         setError("")
-        setLoading(false)
         const res = await fetch(url)
         const data = await res.json()
         setEmployers(data)
       } catch (error) {
-        setLoading(false)
         setError(error || "Data fetching failed. Try again.")
+      } finally {
+        setLoading(false)
       }
     }
 
@@ -32,7 +32,7 @@ function Table() {
       try {
         setLoading(true)
         setError("")
-        const res = await fetch(`api/employees/${id}`, {
+        const res = await fetch(`/api/employees/${id}`, {
           method: "DELETE"
         })
 
@@ -56,7 +56,7 @@ function Table() {
   
     useEffect(() => {
       fetchEmployers()
-    },[])
+    },[refreshKey])
 
     const handleEdit = (id) => {
       setEditId(id)
